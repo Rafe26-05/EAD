@@ -1,0 +1,48 @@
+<!DOCTYPE html> 
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile Fetch</title>
+</head>
+
+<body>
+    <h1>User Profile</h1>
+    <pre id="profile"></pre>
+    <p id="error" style="color:red;"></p>
+
+    <script>
+        async function getProfile() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) throw new Error('No token found');
+
+                const res = await fetch('http://localhost:4000/api/auth/profile', {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+
+                if (!res.ok) {
+                    throw new Error(`Error: ${res.status} ${res.statusText}`);
+                }
+
+                const data = await res.json();
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        // Call the function and update the page
+        getProfile()
+            .then(profile => {
+                document.getElementById('profile').textContent = JSON.stringify(profile, null, 2);
+            })
+            .catch(err => {
+                document.getElementById('error').textContent = err.message;
+            });
+    </script>
+</body>
+
+</html>
+<!-- "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjIsImVtYWlsIjoiYWljZUBleGFtcGxlLmNvbSIsIm5hbWUiOiJBbGljZSIsImlhdCI6MTc2MDU5OTAwOCwiZXhwIjoxNzYwNTk5OTA4fQ.urmQqVE2ZFX-yKtHWSlFdXayy7Nf-S69VWdIk6wOn4g" -->
